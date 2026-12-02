@@ -1,0 +1,31 @@
+
+from flask import Flask, request, jsonify
+import re
+app = Flask(__name__)
+def is_valid_email(email):
+    return re.match(r'^[\w.-]+@[\w.-]+\.\w+$', email) is not None
+@app.route('/register', methods=['POST'])
+def register():
+    data = request.get_json() or {}
+    name = data.get('name', '')
+    email = data.get('email', '')
+    if not name or not email:
+        return jsonify({
+            "success": False,
+            "status_code": 400,
+            "message": "Name and email are required"
+        }), 400
+    if not is_valid_email(email):
+        return jsonify({
+            "success": False,
+            "status_code": 400,
+            "message": "Invalid email"
+        }), 400
+    return jsonify({
+        "success": True,
+        "status_code": 201,
+        "message": "Registration successful",
+        "data": {"name": name, "email": email}
+    }), 201
+if __name__ == '__main__':
+    app.run(debug=True)
