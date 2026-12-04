@@ -7,11 +7,9 @@ let products = [
     { id: 3, name: 'Keyboard', price: 1200 }
 ];
 let nextId = 4;
-// GET products
 app.get('/products', (req, res) => {
     res.json(products);
 });
-// POST product
 app.post('/products', (req, res) => {
     let product = {
         id: nextId++,

@@ -1,7 +1,6 @@
 const express = require('express');
 const app = express();
 app.use(express.json());
-// Middleware
 app.use((req, res, next) => {
     console.log(req.method, req.url);
     next();
@@ -10,11 +9,9 @@ let products = [
     { id: 1, name: 'Laptop', price: 75000 }
 ];
 let nextId = 2;
-// GET products
 app.get('/products', (req, res) => {
     res.json(products);
 });
-// POST product with validation
 app.post('/products', (req, res) => {
     const { name, price } = req.body;
     if (!name || name.trim() === '') {

@@ -16,3 +16,4 @@ def register():
     return jsonify({"success": True, "message": f"User {name} registered successfully with email {email}"})
 if __name__ == '__main__':
     app.run(debug=True)
+    

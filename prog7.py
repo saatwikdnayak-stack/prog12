@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 app = Flask(__name__)
-tasks = [] #stores tasks in a list
+tasks = [] 
 next_id = 1
 @app.route('/tasks', methods=['POST'])
 def add_task():
